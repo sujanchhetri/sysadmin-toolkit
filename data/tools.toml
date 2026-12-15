@@ -1,0 +1,111 @@
+# Every tool on the page, in the order it appears.
+#
+#   id        slug; the page anchor (#id) and the markup file templates/tools/<id>.html
+#   name      shown as the tool's heading
+#   cmd       the command-line tool it stands in for, shown as a prompt chip
+#   category  must be one of the [[category]] ids below
+#   blurb     one line under the heading
+#   keywords  extra words the search box matches
+#
+# The builder stops with a clear message if an id is repeated, a category is
+# unknown, or a tool has no markup file (or a markup file has no tool).
+
+[[category]]
+id = "network"
+name = "Network"
+
+[[category]]
+id = "files"
+name = "Files & storage"
+
+[[category]]
+id = "time"
+name = "Time & scheduling"
+
+[[category]]
+id = "text"
+name = "Encoding & hashing"
+
+[[category]]
+id = "secrets"
+name = "Generators"
+
+[[tool]]
+id = "subnet"
+name = "Subnet calculator"
+cmd = "ipcalc"
+category = "network"
+blurb = "Network, broadcast, mask, host range and usable hosts for any IPv4 CIDR, plus how it splits into smaller subnets."
+keywords = ["cidr", "ipv4", "netmask", "mask", "wildcard", "broadcast", "ip", "network", "split", "vlsm"]
+
+[[tool]]
+id = "http"
+name = "HTTP status codes"
+cmd = "curl -I"
+category = "network"
+blurb = "What that number in the log means, and what usually causes it."
+keywords = ["status", "response", "error", "404", "500", "502", "503", "redirect", "nginx", "apache"]
+
+[[tool]]
+id = "chmod"
+name = "chmod calculator"
+cmd = "chmod"
+category = "files"
+blurb = "Tick the boxes, type an octal mode, or apply a symbolic change like u+x,go-w and see the other forms."
+keywords = ["permissions", "octal", "symbolic", "rwx", "755", "644", "setuid", "setgid", "sticky", "umask"]
+
+[[tool]]
+id = "bytes"
+name = "Byte size converter"
+cmd = "numfmt"
+category = "files"
+blurb = "Convert between decimal (GB) and binary (GiB) units, and see how long the transfer takes."
+keywords = ["size", "gb", "gib", "mb", "mib", "tb", "disk", "storage", "bandwidth", "transfer", "bits"]
+
+[[tool]]
+id = "cron"
+name = "Cron explainer"
+cmd = "crontab -e"
+category = "time"
+blurb = "Paste a cron schedule to read it in plain English and see its next run times."
+keywords = ["crontab", "schedule", "job", "timer", "minute", "hour", "systemd", "next run"]
+
+[[tool]]
+id = "epoch"
+name = "Unix time converter"
+cmd = "date +%s"
+category = "time"
+blurb = "Epoch seconds, milliseconds or a date in, every useful format out, in UTC and your time zone."
+keywords = ["timestamp", "epoch", "unix", "date", "iso 8601", "rfc 2822", "utc", "timezone", "log"]
+
+[[tool]]
+id = "encode"
+name = "Encoder / decoder"
+cmd = "base64"
+category = "text"
+blurb = "Base64, Base64URL, URL percent-encoding and hex, in either direction, UTF-8 safe."
+keywords = ["base64", "url", "percent", "hex", "decode", "encode", "urlencode", "jwt"]
+
+[[tool]]
+id = "hash"
+name = "Hash generator"
+cmd = "sha256sum"
+category = "text"
+blurb = "SHA-1, SHA-256, SHA-384 and SHA-512 of text or a file, and a check against the checksum you were given."
+keywords = ["sha", "sha256", "checksum", "digest", "verify", "iso", "download", "integrity", "file"]
+
+[[tool]]
+id = "password"
+name = "Password generator"
+cmd = "pwgen"
+category = "secrets"
+blurb = "Random passwords from your browser's secure random generator, with the strength worked out in bits."
+keywords = ["password", "random", "secret", "entropy", "strength", "generate", "passphrase"]
+
+[[tool]]
+id = "uuid"
+name = "UUID generator"
+cmd = "uuidgen"
+category = "secrets"
+blurb = "Random v4 or time-ordered v7 UUIDs in bulk, and an inspector that tells you what a UUID is."
+keywords = ["uuid", "guid", "v4", "v7", "random", "identifier", "id"]

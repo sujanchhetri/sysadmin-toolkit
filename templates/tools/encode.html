@@ -1,0 +1,15 @@
+        <div class="stack">
+          <div class="row" style="justify-content:space-between">
+            <div class="tabs" role="group" aria-label="Encoding" id="en-codec"><button type="button" data-codec="base64" aria-pressed="true">Base64</button><button type="button" data-codec="base64url" aria-pressed="false">Base64URL</button><button type="button" data-codec="url" aria-pressed="false">URL</button><button type="button" data-codec="hex" aria-pressed="false">Hex</button></div>
+            <div class="tabs" role="group" aria-label="Direction" id="en-dir"><button type="button" data-dir="encode" aria-pressed="true">encode</button><button type="button" data-dir="decode" aria-pressed="false">decode</button></div>
+          </div>
+          <div class="io">
+            <label class="fld"><span id="en-inlab">Text</span><textarea id="en-in" spellcheck="false" autocapitalize="off">sujan@delta:~$ echo "hello, Darwin"</textarea></label>
+            <div class="fld"><span class="row" style="justify-content:space-between"><span id="en-outlab">Base64</span><span class="row" style="gap:4px"><button class="cp" type="button" data-copy-from="en-out" aria-label="Copy result">copy</button><button class="cp" type="button" id="en-swap" aria-label="Use the result as input">⇅ swap</button></span></span><textarea id="en-out" readonly spellcheck="false"></textarea></div>
+          </div>
+          <p class="err" id="en-err" role="alert" hidden></p>
+          <div class="jwt" id="en-jwt" hidden>
+            <p class="note"><b>That looks like a JWT.</b> Here's what's inside. The signature isn't checked, and anyone can read this part of a token.</p>
+            <div class="io"><div class="fld"><span>Header</span><pre id="en-jwt-h"></pre></div><div class="fld"><span>Payload</span><pre id="en-jwt-p"></pre></div></div>
+          </div>
+        </div>

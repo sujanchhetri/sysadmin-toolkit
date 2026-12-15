@@ -1,0 +1,20 @@
+        <div class="io">
+          <div class="stack">
+            <label class="fld"><span>Size</span><input id="by-in" class="big" type="text" value="1 TB" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="by-err by-read"></label>
+            <div class="ex" data-for="by-in"><span>try</span><button type="button">4.7 GB</button><button type="button">512 MiB</button><button type="button">10G</button><button type="button">1500000000</button><button type="button">100 Mbit</button></div>
+            <p class="err" id="by-err" role="alert" hidden></p>
+            <p class="note" id="by-read"></p>
+            <div class="fld"><span>Time to transfer</span>
+            <dl class="kv" id="by-xfer">
+              <div><dt>10 Mbit/s</dt><dd><code data-bps="1e7"></code><span></span></dd></div>
+              <div><dt>100 Mbit/s</dt><dd><code data-bps="1e8"></code><span></span></dd></div>
+              <div><dt>1 Gbit/s</dt><dd><code data-bps="1e9"></code><span></span></dd></div>
+              <div><dt>10 Gbit/s</dt><dd><code data-bps="1e10"></code><span></span></dd></div>
+            </dl></div>
+            <p class="note">Bare letters like <b>10G</b> are read as binary, the way <b>ls -h</b> and <b>df -h</b> print them. <b>KB</b>, <b>MB</b> and <b>GB</b> are decimal; lowercase <b>b</b> means bits.</p>
+          </div>
+          <div class="units">
+            <div><h4>Decimal (SI) · 1000</h4><dl class="kv" id="by-si"></dl></div>
+            <div><h4>Binary (IEC) · 1024</h4><dl class="kv" id="by-iec"></dl></div>
+          </div>
+        </div>

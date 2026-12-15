@@ -1,0 +1,15 @@
+[package]
+name = "sysadmin-toolkit"
+version = "1.0.0"
+edition = "2021"
+description = "Browser-only sysadmin tools: a builder that validates data/*.toml and renders index.html"
+license = "MIT"
+repository = "https://github.com/sujanchhetri/sysadmin-toolkit"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[profile.release]
+strip = true

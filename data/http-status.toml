@@ -1,0 +1,256 @@
+# HTTP status codes for the lookup table, in ascending order.
+#
+#   code    100–599, unique, ascending
+#   name    the reason phrase
+#   means   what the server is telling you
+#   check   where a sysadmin usually looks first (optional)
+#   common  true for the codes people actually meet; they're marked on the page
+
+[[status]]
+code = 100
+name = "Continue"
+means = "The server got the request headers; the client can send the body."
+
+[[status]]
+code = 101
+name = "Switching Protocols"
+means = "The connection is being upgraded, usually to a WebSocket."
+check = "If WebSockets fail behind a proxy, make sure it forwards the Upgrade and Connection headers."
+
+[[status]]
+code = 200
+name = "OK"
+means = "The request worked."
+common = true
+
+[[status]]
+code = 201
+name = "Created"
+means = "The request worked and made something new, usually at the URL in the Location header."
+
+[[status]]
+code = 204
+name = "No Content"
+means = "The request worked and there is deliberately no body."
+
+[[status]]
+code = 206
+name = "Partial Content"
+means = "Only the byte range the client asked for was sent, as with resumed downloads and video seeking."
+
+[[status]]
+code = 301
+name = "Moved Permanently"
+means = "The resource lives at a new URL for good. Browsers and search engines remember it."
+check = "Browsers cache 301s hard. Test redirect changes with curl -I or a private window."
+common = true
+
+[[status]]
+code = 302
+name = "Found"
+means = "A temporary redirect. Clients may switch POST to GET when following it."
+common = true
+
+[[status]]
+code = 303
+name = "See Other"
+means = "Go and GET a different URL, typically after a form POST."
+
+[[status]]
+code = 304
+name = "Not Modified"
+means = "The client's cached copy is still current, so no body was sent."
+check = "Normal and good. It comes from ETag or Last-Modified validation."
+common = true
+
+[[status]]
+code = 307
+name = "Temporary Redirect"
+means = "Like 302, but the client must repeat the same method and body."
+
+[[status]]
+code = 308
+name = "Permanent Redirect"
+means = "Like 301, but the client must repeat the same method and body."
+
+[[status]]
+code = 400
+name = "Bad Request"
+means = "The server couldn't make sense of the request: bad syntax, a malformed body or headers that are too big."
+check = "Oversized cookies or headers are a classic cause. On nginx, see large_client_header_buffers."
+common = true
+
+[[status]]
+code = 401
+name = "Unauthorized"
+means = "No valid credentials were sent. Despite the name, this one is about authentication."
+check = "Check the WWW-Authenticate header in the response for the scheme the server expects."
+common = true
+
+[[status]]
+code = 403
+name = "Forbidden"
+means = "The server knows who you are, or doesn't care, and still won't allow it."
+check = "File permissions or ownership, a deny rule, a WAF, or a directory with no index file and listing turned off."
+common = true
+
+[[status]]
+code = 404
+name = "Not Found"
+means = "Nothing is at that URL, or the server won't admit there is."
+check = "Check the document root, rewrite rules and case: Linux paths are case-sensitive."
+common = true
+
+[[status]]
+code = 405
+name = "Method Not Allowed"
+means = "The URL exists but doesn't accept that method, such as a POST to a static file."
+check = "The Allow header lists the methods it does accept."
+
+[[status]]
+code = 408
+name = "Request Timeout"
+means = "The client took too long to send its request, so the server closed the connection."
+
+[[status]]
+code = 409
+name = "Conflict"
+means = "The request clashes with the resource's current state, such as an edit conflict."
+
+[[status]]
+code = 410
+name = "Gone"
+means = "It used to be here and has been removed for good."
+
+[[status]]
+code = 413
+name = "Content Too Large"
+means = "The request body is bigger than the server will accept."
+check = "Upload limits: client_max_body_size on nginx, LimitRequestBody on Apache, upload_max_filesize and post_max_size in PHP."
+common = true
+
+[[status]]
+code = 414
+name = "URI Too Long"
+means = "The URL is longer than the server will read."
+
+[[status]]
+code = 415
+name = "Unsupported Media Type"
+means = "The server won't accept the body's Content-Type."
+
+[[status]]
+code = 418
+name = "I'm a teapot"
+means = "An April Fools' joke from 1998 that some servers still return for fun."
+
+[[status]]
+code = 422
+name = "Unprocessable Content"
+means = "The body is well-formed but its contents failed validation."
+
+[[status]]
+code = 425
+name = "Too Early"
+means = "The server won't risk processing a request that might be replayed, as with TLS early data."
+
+[[status]]
+code = 429
+name = "Too Many Requests"
+means = "You've hit a rate limit."
+check = "Look for a Retry-After header and back off. Check limit_req on nginx or the upstream API's quota."
+common = true
+
+[[status]]
+code = 431
+name = "Request Header Fields Too Large"
+means = "One header, or all of them together, is too big."
+check = "Usually an overgrown cookie. Clearing the site's cookies confirms it."
+
+[[status]]
+code = 451
+name = "Unavailable For Legal Reasons"
+means = "Blocked because of a legal demand."
+
+[[status]]
+code = 499
+name = "Client Closed Request"
+means = "nginx only: the client hung up before the server answered."
+check = "Often a slow upstream and an impatient client or load balancer. Compare the request time with the client's timeout."
+
+[[status]]
+code = 500
+name = "Internal Server Error"
+means = "The application broke and the server has nothing more specific to say."
+check = "The error log has the real reason: PHP fatal errors, a bad .htaccess, or the app's own log."
+common = true
+
+[[status]]
+code = 501
+name = "Not Implemented"
+means = "The server doesn't support the method at all."
+
+[[status]]
+code = 502
+name = "Bad Gateway"
+means = "A proxy or load balancer got a bad answer, or none, from the server behind it."
+check = "Is the upstream running? Check that php-fpm, gunicorn or the app is up and that the socket or port in the proxy config is right."
+common = true
+
+[[status]]
+code = 503
+name = "Service Unavailable"
+means = "The server can't take the request right now: it's overloaded, in maintenance, or has no healthy backends."
+check = "Check the backend health checks, maintenance mode and worker pools that are full."
+common = true
+
+[[status]]
+code = 504
+name = "Gateway Timeout"
+means = "A proxy waited for the server behind it and gave up."
+check = "A slow query or job upstream, or a proxy timeout that's too short (proxy_read_timeout on nginx)."
+common = true
+
+[[status]]
+code = 505
+name = "HTTP Version Not Supported"
+means = "The server won't speak the HTTP version in the request."
+
+[[status]]
+code = 507
+name = "Insufficient Storage"
+means = "The server ran out of room to finish the request."
+check = "df -h, and df -i for inodes."
+
+[[status]]
+code = 508
+name = "Loop Detected"
+means = "The server found an infinite loop while handling the request."
+
+[[status]]
+code = 511
+name = "Network Authentication Required"
+means = "You need to log in to the network first, as with a captive portal on hotel or airport Wi-Fi."
+
+[[status]]
+code = 520
+name = "Web Server Returned an Unknown Error"
+means = "Cloudflare only: the origin sent back something empty or unexpected."
+check = "Check the origin's error log. Crashes and oversized headers are the usual causes."
+
+[[status]]
+code = 521
+name = "Web Server Is Down"
+means = "Cloudflare only: the origin refused the connection."
+check = "Is the web server running, and does the origin firewall allow Cloudflare's IP ranges?"
+
+[[status]]
+code = 522
+name = "Connection Timed Out"
+means = "Cloudflare only: the TCP connection to the origin never completed."
+check = "Firewall drops, an overloaded origin, or a wrong origin IP in DNS."
+
+[[status]]
+code = 524
+name = "A Timeout Occurred"
+means = "Cloudflare only: the origin connected but took more than 100 seconds to answer."

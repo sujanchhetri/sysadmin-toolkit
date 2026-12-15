@@ -1,0 +1,19 @@
+        <div class="io">
+          <div class="stack">
+            <div class="tabs" role="group" aria-label="Input" id="ha-mode"><button type="button" data-mode="text" aria-pressed="true">text</button><button type="button" data-mode="file" aria-pressed="false">file</button></div>
+            <label class="fld" id="ha-textwrap"><span>Text</span><textarea id="ha-in" spellcheck="false" autocapitalize="off">hello</textarea></label>
+            <label class="drop" id="ha-drop" hidden><input type="file" id="ha-file"><b>Drop a file here</b><span class="note">or click to choose one. It's read in this tab and never uploaded.</span><span class="note" id="ha-fname"></span></label>
+            <label class="fld"><span>Compare with the checksum you were given</span><input id="ha-cmp" type="text" placeholder="paste a SHA-256 or other hash" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+            <p class="verdict" id="ha-verdict" hidden></p>
+          </div>
+          <div class="stack">
+            <dl class="kv" id="ha-out" aria-live="polite">
+              <div data-alg="SHA-1"><dt>SHA-1</dt><dd><code></code><button class="cp" type="button" aria-label="Copy SHA-1">copy</button></dd></div>
+              <div data-alg="SHA-256"><dt>SHA-256</dt><dd><code></code><button class="cp" type="button" aria-label="Copy SHA-256">copy</button></dd></div>
+              <div data-alg="SHA-384"><dt>SHA-384</dt><dd><code></code><button class="cp" type="button" aria-label="Copy SHA-384">copy</button></dd></div>
+              <div data-alg="SHA-512"><dt>SHA-512</dt><dd><code></code><button class="cp" type="button" aria-label="Copy SHA-512">copy</button></dd></div>
+            </dl>
+            <p class="note">Same output as <b>sha256sum</b> and friends. <b>SHA-1</b> is fine for checking a download isn't corrupted but shouldn't be trusted against tampering. MD5 isn't offered: browsers don't include it, for the same reason.</p>
+            <p class="err" id="ha-err" role="alert" hidden></p>
+          </div>
+        </div>

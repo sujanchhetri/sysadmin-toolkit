@@ -1,0 +1,18 @@
+        <div class="io">
+          <div class="stack">
+            <div class="fld"><span>Now</span><div class="now"><output id="ep-now">0</output><button class="cp" type="button" data-copy-from="ep-now" aria-label="Copy current Unix time">copy</button><button class="btn" id="ep-use" type="button">use this</button></div></div>
+            <label class="fld"><span>Timestamp or date</span><input id="ep-in" class="big" type="text" value="1700000000" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="ep-err ep-read"></label>
+            <div class="ex" data-for="ep-in"><span>try</span><button type="button">0</button><button type="button">2147483647</button><button type="button">1735689600000</button><button type="button">2026-12-16T07:52:00+09:30</button><button type="button">2038-01-19 03:14:07</button></div>
+            <p class="err" id="ep-err" role="alert" hidden></p>
+            <p class="note" id="ep-read"></p>
+          </div>
+          <dl class="kv" id="ep-out" aria-live="polite">
+            <div><dt>Seconds</dt><dd><code data-k="s"></code><button class="cp" type="button" aria-label="Copy Seconds">copy</button></dd></div>
+            <div><dt>Milliseconds</dt><dd><code data-k="ms"></code><button class="cp" type="button" aria-label="Copy Milliseconds">copy</button></dd></div>
+            <div><dt>ISO 8601 UTC</dt><dd><code data-k="utc"></code><button class="cp" type="button" aria-label="Copy ISO 8601 UTC">copy</button></dd></div>
+            <div><dt>ISO 8601 local</dt><dd><code data-k="local"></code><button class="cp" type="button" aria-label="Copy ISO 8601 local">copy</button></dd></div>
+            <div><dt>RFC 2822</dt><dd><code data-k="rfc"></code><button class="cp" type="button" aria-label="Copy RFC 2822">copy</button></dd></div>
+            <div><dt>Your time</dt><dd><code data-k="human"></code><button class="cp" type="button" aria-label="Copy Your time">copy</button></dd></div>
+            <div><dt>Relative</dt><dd><code data-k="rel"></code><button class="cp" type="button" aria-label="Copy Relative">copy</button></dd></div>
+          </dl>
+        </div>

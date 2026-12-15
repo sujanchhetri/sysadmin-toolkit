@@ -1,0 +1,11 @@
+        <div class="stack">
+          <div class="row">
+            <input id="ht-q" type="search" placeholder="Search: 502, timeout, redirect…" style="flex:1 1 220px" aria-label="Search status codes" autocomplete="off" spellcheck="false">
+            <div class="tabs" role="group" aria-label="Class" id="ht-cls"><button type="button" data-c="all" aria-pressed="false">all</button><button type="button" data-c="common" aria-pressed="true">common</button><button type="button" data-c="2" aria-pressed="false">2xx</button><button type="button" data-c="3" aria-pressed="false">3xx</button><button type="button" data-c="4" aria-pressed="false">4xx</button><button type="button" data-c="5" aria-pressed="false">5xx</button></div>
+          </div>
+          <ul class="httplist" id="ht-list">
+{{HTTP_ROWS}}
+          </ul>
+          <p class="note" id="ht-none" hidden>No status code matches that.</p>
+          <p class="note">{{HTTP_COUNT}} codes, including the nginx and Cloudflare ones that turn up in real logs.</p>
+        </div>

@@ -1,0 +1,21 @@
+        <div class="io">
+          <div class="stack">
+            <div class="row">
+              <div class="tabs" role="group" aria-label="Version" id="uu-ver"><button type="button" data-v="4" aria-pressed="true">v4 · random</button><button type="button" data-v="7" aria-pressed="false">v7 · time-ordered</button></div>
+              <label class="row" style="gap:8px"><span class="lab">count</span><input id="uu-n" type="number" min="1" max="100" value="5" style="width:5em;padding:5px 8px"></label>
+            </div>
+            <div class="row"><label class="check"><input type="checkbox" id="uu-up">UPPERCASE</label><label class="check"><input type="checkbox" id="uu-nodash">no hyphens</label><label class="check"><input type="checkbox" id="uu-brace">{braces}</label></div>
+            <div class="fld"><span class="row" style="justify-content:space-between"><span>UUIDs</span><button class="cp" type="button" data-copy-from="uu-out" aria-label="Copy all UUIDs">copy all</button></span><textarea id="uu-out" readonly spellcheck="false" rows="6" wrap="off"></textarea></div>
+            <div class="row"><button class="btn pri" id="uu-go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>generate</button><span class="note">Use <b>v7</b> for database keys: they sort by creation time, which keeps indexes tidy.</span></div>
+          </div>
+          <div class="stack">
+            <label class="fld"><span>Inspect a UUID</span><input id="uu-in" type="text" value="C232AB00-9414-11EC-B3C8-9F6BDECED846" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+            <p class="err" id="uu-err" role="alert" hidden></p>
+            <dl class="kv" id="uu-info" aria-live="polite">
+            <div><dt>Version</dt><dd><code data-k="version"></code><button class="cp" type="button" aria-label="Copy Version">copy</button></dd></div>
+            <div><dt>Variant</dt><dd><code data-k="variant"></code><button class="cp" type="button" aria-label="Copy Variant">copy</button></dd></div>
+            <div><dt>Created</dt><dd><code data-k="time"></code><button class="cp" type="button" aria-label="Copy Created">copy</button></dd></div>
+            </dl>
+            <p class="note" id="uu-note"></p>
+          </div>
+        </div>

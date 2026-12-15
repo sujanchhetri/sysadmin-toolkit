@@ -1,0 +1,31 @@
+        <div class="io">
+          <div class="stack">
+            <table class="perm" id="ch-grid">
+              <thead><tr><th scope="col">who</th><th scope="col">read</th><th scope="col">write</th><th scope="col">execute</th><th scope="col">octal</th></tr></thead>
+              <tbody>
+                <tr><td>owner</td><td><label class="check"><input type="checkbox" data-bit="256" aria-label="owner read"></label></td><td><label class="check"><input type="checkbox" data-bit="128" aria-label="owner write"></label></td><td><label class="check"><input type="checkbox" data-bit="64" aria-label="owner execute"></label></td><td class="oct" data-oct="6">0</td></tr>
+                <tr><td>group</td><td><label class="check"><input type="checkbox" data-bit="32" aria-label="group read"></label></td><td><label class="check"><input type="checkbox" data-bit="16" aria-label="group write"></label></td><td><label class="check"><input type="checkbox" data-bit="8" aria-label="group execute"></label></td><td class="oct" data-oct="3">0</td></tr>
+                <tr><td>others</td><td><label class="check"><input type="checkbox" data-bit="4" aria-label="others read"></label></td><td><label class="check"><input type="checkbox" data-bit="2" aria-label="others write"></label></td><td><label class="check"><input type="checkbox" data-bit="1" aria-label="others execute"></label></td><td class="oct" data-oct="0">0</td></tr>
+              </tbody>
+            </table>
+            <div class="row"><span class="lab">special</span><label class="check"><input type="checkbox" data-bit="2048">setuid</label><label class="check"><input type="checkbox" data-bit="1024">setgid</label><label class="check"><input type="checkbox" data-bit="512">sticky</label></div>
+            <div class="ex"><span>presets</span><button type="button" data-mode="644">644</button><button type="button" data-mode="755">755</button><button type="button" data-mode="600">600</button><button type="button" data-mode="700">700</button><button type="button" data-mode="640">640</button><button type="button" data-mode="775">775</button><button type="button" data-mode="2775">2775</button><button type="button" data-mode="1777">1777</button><button type="button" data-mode="4755">4755</button></div>
+            <div class="row" style="align-items:end">
+              <label class="fld" style="flex:1 1 120px"><span>Octal</span><input id="ch-oct" class="big" type="text" inputmode="numeric" value="755" maxlength="4" spellcheck="false" autocomplete="off"></label>
+              <label class="fld" style="flex:2 1 200px"><span>As ls -l shows it</span><input id="ch-sym" class="big" type="text" value="rwxr-xr-x" maxlength="11" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+            </div>
+            <div class="fld"><span>Apply a change</span>
+              <div class="row"><input id="ch-expr" type="text" placeholder="u+x,go-w" spellcheck="false" autocomplete="off" autocapitalize="off" style="flex:1 1 160px"><button class="btn" id="ch-apply" type="button">apply</button></div>
+            </div>
+            <p class="err" id="ch-err" role="alert" hidden></p>
+          </div>
+          <div class="stack">
+            <div class="lsview" aria-live="polite"><span class="t">-</span><span id="ch-ls">rwxr-xr-x</span></div>
+            <dl class="kv">
+            <div><dt>Command</dt><dd><code data-k="cmd"></code><button class="cp" type="button" aria-label="Copy Command">copy</button></dd></div>
+            <div><dt>Symbolic</dt><dd><code data-k="assign"></code><button class="cp" type="button" aria-label="Copy Symbolic">copy</button></dd></div>
+            <div><dt>stat -c %a</dt><dd><code data-k="stat"></code><button class="cp" type="button" aria-label="Copy stat -c %a">copy</button></dd></div>
+            </dl>
+            <ul class="note" id="ch-desc" style="list-style:none;display:grid;gap:4px;font-size:13px;color:var(--dim)"></ul>
+          </div>
+        </div>

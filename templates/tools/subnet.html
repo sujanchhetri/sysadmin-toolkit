@@ -1,0 +1,24 @@
+        <div class="io">
+          <div class="stack">
+            <label class="fld"><span>Address and prefix</span><input id="sn-in" class="big" type="text" value="192.168.1.10/24" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="sn-err"></label>
+            <div class="ex" data-for="sn-in"><span>try</span><button type="button">10.0.0.0/8</button><button type="button">172.16.5.4/20</button><button type="button">192.168.1.77 255.255.255.192</button><button type="button">100.64.0.1/10</button><button type="button">203.0.113.7/31</button></div>
+            <p class="err" id="sn-err" role="alert" hidden></p>
+            <div class="fld"><span>The 32 bits</span><div class="bits" id="sn-bits" aria-hidden="true"></div><div class="bits-key"><span class="k-n">network</span><span>host</span></div></div>
+            <label class="fld"><span>Split into</span><select id="sn-split"></select></label>
+            <ul class="splitlist" id="sn-splitout" aria-label="Subnets"></ul>
+            <p class="note" id="sn-splitnote"></p>
+          </div>
+          <dl class="kv" id="sn-out" aria-live="polite">
+            <div><dt>CIDR</dt><dd><code data-k="cidr"></code><button class="cp" type="button" aria-label="Copy CIDR">copy</button></dd></div>
+            <div><dt>Network</dt><dd><code data-k="network"></code><button class="cp" type="button" aria-label="Copy Network">copy</button></dd></div>
+            <div><dt>Broadcast</dt><dd><code data-k="broadcast"></code><button class="cp" type="button" aria-label="Copy Broadcast">copy</button></dd></div>
+            <div><dt>Netmask</dt><dd><code data-k="mask"></code><button class="cp" type="button" aria-label="Copy Netmask">copy</button></dd></div>
+            <div><dt>Wildcard</dt><dd><code data-k="wildcard"></code><button class="cp" type="button" aria-label="Copy Wildcard">copy</button></dd></div>
+            <div><dt>First host</dt><dd><code data-k="first"></code><button class="cp" type="button" aria-label="Copy First host">copy</button></dd></div>
+            <div><dt>Last host</dt><dd><code data-k="last"></code><button class="cp" type="button" aria-label="Copy Last host">copy</button></dd></div>
+            <div><dt>Usable hosts</dt><dd><code data-k="usable"></code><button class="cp" type="button" aria-label="Copy Usable hosts">copy</button></dd></div>
+            <div><dt>Addresses</dt><dd><code data-k="total"></code><button class="cp" type="button" aria-label="Copy Addresses">copy</button></dd></div>
+            <div><dt>Type</dt><dd><code data-k="kind"></code><button class="cp" type="button" aria-label="Copy Type">copy</button></dd></div>
+            <div><dt>As integer</dt><dd><code data-k="int"></code><button class="cp" type="button" aria-label="Copy As integer">copy</button></dd></div>
+          </dl>
+        </div>
